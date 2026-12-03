@@ -590,9 +590,9 @@ function renderHome() {
     ${statusBarHtml("9:41")}
     <!-- Top Search / Moni Kinh Doanh Pill -->
     <div style="flex:none;display:flex;align-items:center;gap:8px;padding:2px 14px 8px">
-      <button data-nav="ask" style="flex:1;height:40px;border-radius:20px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.05);display:flex;align-items:center;gap:8px;padding:0 13px;text-align:left">
+      <button data-nav="ask" style="flex:1;min-width:0;overflow:hidden;height:40px;border-radius:20px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.05);display:flex;align-items:center;gap:7px;padding:0 12px;text-align:left">
         <span class="material-symbols-rounded" style="font-size:19px;color:var(--pink);font-variation-settings:'FILL' 1">auto_awesome</span>
-        <span style="font-size:13.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Moni Kinh Doanh · ${esc(shop.name)}</span>
+        <span style="flex:1;min-width:0;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Moni Kinh Doanh · ${esc(shop.name)}</span>
       </button>
       <button id="btn-bell-insight" style="position:relative;width:38px;height:38px;border-radius:50%;background:rgba(31,18,34,.08);display:flex;align-items:center;justify-content:center;flex:none" aria-label="Gợi ý hôm nay">
         <span class="material-symbols-rounded" style="font-size:20px">notifications</span>
@@ -640,26 +640,25 @@ function renderHome() {
           </button>
         </div>
 
-        <div style="padding:12px 14px 13px;display:flex;flex-direction:column;gap:9px">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
-            <button data-toggle="hideMoney" style="display:flex;align-items:center;gap:5px">
-              <span style="width:18px;height:18px;border-radius:50%;background:#FCE7F3;color:var(--pink);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800">◎</span>
-              <b style="font-size:14px">${isToday ? "Lời thật hôm nay" : "Lời thật đến hôm nay"}</b>
+        <div style="padding:12px 14px 13px;display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <button data-toggle="hideMoney" style="display:flex;align-items:center;gap:6px;min-width:0">
+              <span style="width:18px;height:18px;border-radius:50%;background:#FCE7F3;color:var(--pink);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex:none">◎</span>
+              <b style="font-size:14.5px;white-space:nowrap">${isToday ? "Lời thật hôm nay" : "Lời thật đến hôm nay"}</b>
               <span class="material-symbols-rounded" style="font-size:16px;color:var(--muted)">${hide ? "visibility_off" : "visibility"}</span>
             </button>
-            <div style="display:flex;background:#F3F2F5;border-radius:12px;padding:2px;font-size:11.5px">
-              <button data-hometab="today" style="padding:3px 8px;border-radius:10px;font-weight:700;${isToday ? "background:#fff;color:var(--pink);box-shadow:0 1px 2px rgba(0,0,0,.06)" : "color:var(--muted)"}">Hôm nay</button>
-              <button data-hometab="month" style="padding:3px 8px;border-radius:10px;font-weight:700;${!isToday ? "background:#fff;color:var(--pink);box-shadow:0 1px 2px rgba(0,0,0,.06)" : "color:var(--muted)"}">Tháng ${curMonthNum}</button>
-            </div>
+            <span style="font-size:11px;font-weight:700;color:${an.isColdStart ? "var(--pink)" : "var(--green)"};background:${an.isColdStart ? "#FFF0F7" : "var(--green-soft)"};padding:3px 8px;border-radius:10px;white-space:nowrap;flex:none">
+              ${isToday ? (an.todayRevenue > 0 ? "Đã chốt tối" : `${an.todayExpenseCount} khoản chi`) : an.isColdStart ? `Ngày ${Math.max(1, an.daysRecorded)}` : "+8% cùng kỳ T10"}
+            </span>
           </div>
 
-          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:6px">
-            <div class="tabular" style="font-size:30px;font-weight:800;letter-spacing:-.025em;color:${isToday && an.todayRevenue === 0 ? "#6B7280" : "var(--pink)"};line-height:1.05">
-              ${isToday && an.todayRevenue === 0 ? "Chưa chốt thu" : money(heroVal)}
-            </div>
-            <span style="font-size:11.5px;font-weight:700;color:${an.isColdStart ? "var(--pink)" : "var(--green)"};background:${an.isColdStart ? "#FFF0F7" : "var(--green-soft)"};padding:3px 8px;border-radius:10px;white-space:nowrap">
-              ${isToday ? (an.todayRevenue > 0 ? "Đã chốt tối" : `${an.todayExpenseCount} khoản chi`) : an.isColdStart ? `Ngày ${Math.max(1, an.daysRecorded)} · Quán mới` : "+8% cùng kỳ T10"}
-            </span>
+          <div style="display:inline-flex;align-self:flex-start;background:#F3F2F5;border-radius:12px;padding:2px;font-size:12px">
+            <button data-hometab="today" style="padding:4px 11px;border-radius:10px;font-weight:700;white-space:nowrap;${isToday ? "background:#fff;color:var(--pink);box-shadow:0 1px 2px rgba(0,0,0,.06)" : "color:var(--muted)"}">Hôm nay</button>
+            <button data-hometab="month" style="padding:4px 11px;border-radius:10px;font-weight:700;white-space:nowrap;${!isToday ? "background:#fff;color:var(--pink);box-shadow:0 1px 2px rgba(0,0,0,.06)" : "color:var(--muted)"}">Tháng ${curMonthNum}</button>
+          </div>
+
+          <div class="tabular" style="font-size:31px;font-weight:800;letter-spacing:-.025em;color:${isToday && an.todayRevenue === 0 ? "#6B7280" : "var(--pink)"};line-height:1.06;white-space:nowrap">
+            ${isToday && an.todayRevenue === 0 ? "Chưa chốt thu" : money(heroVal)}
           </div>
 
           <div class="tabular" style="display:flex;flex-direction:column;gap:4px;font-size:12.5px">
