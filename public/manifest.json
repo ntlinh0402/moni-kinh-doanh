@@ -1,0 +1,10 @@
+{
+  "name": "Moni Kinh Doanh",
+  "short_name": "Moni KD",
+  "description": "Ứng dụng AI trên MoMo cho tiểu thương",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#EDF7E4",
+  "theme_color": "#EB228B",
+  "orientation": "portrait"
+}
