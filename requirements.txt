@@ -1,1 +1,1 @@
-# Zero external pip dependencies — pure Python 3 stdlib for instant serverless deploys!
+flask>=3.0.0
